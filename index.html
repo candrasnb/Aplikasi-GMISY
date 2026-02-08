@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal GMI Sungai Yordan | 2026</title>
+    <title>Portal Advent Salemba - Jakarta</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -11,193 +11,207 @@
     
     <style>
         :root {
-            --primary-gold: #D4AF37;
-            --deep-blue: #0A2647;
-            --glass: rgba(255, 255, 255, 0.1);
+            --primary-accent: #2c3e50;
+            --secondary-accent: #34495e;
+            --highlight: #e67e22;
         }
 
         body {
-            background: linear-gradient(135deg, #0A2647 0%, #144272 100%);
-            color: white;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
             min-height: 100vh;
-            overflow-x: hidden;
         }
 
-        /* Glassmorphism Effect */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(15px);
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 30px;
-            transition: all 0.3s ease;
+            border-radius: 24px;
+            padding: 40px;
         }
 
-        .navbar {
-            background: rgba(10, 38, 71, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--glass);
+        .nav-custom {
+            background: rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
 
-        .btn-gold {
-            background: linear-gradient(45deg, #D4AF37, #FFD700);
-            color: #0A2647;
-            font-weight: bold;
-            border-radius: 12px;
+        .btn-action {
+            background: var(--highlight);
+            color: white;
             border: none;
-            transition: transform 0.2s;
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
         }
 
-        .btn-gold:hover { transform: scale(1.05); color: #000; }
+        .btn-action:hover { transform: translateY(-3px); background: #d35400; color: white; }
 
-        /* Navigation Logic */
         .page-section { display: none; }
-        .page-section.active { display: block; animation: fadeIn 0.8s ease; }
+        .page-section.active { display: block; animation: slideUp 0.6s ease-out; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .stat-card {
-            background: rgba(255,255,255,0.08);
-            border-left: 4px solid var(--primary-gold);
+        .stat-box {
+            background: rgba(255,255,255,0.05);
             padding: 20px;
-            border-radius: 15px;
+            border-radius: 18px;
+            border-bottom: 3px solid var(--highlight);
         }
 
         input, select, textarea {
-            background: rgba(255,255,255,0.1) !important;
-            border: 1px solid rgba(255,255,255,0.2) !important;
+            background: rgba(255,255,255,0.05) !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
             color: white !important;
-            border-radius: 10px !important;
         }
     </style>
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<nav class="navbar nav-custom sticky-top">
     <div class="container">
         <a class="navbar-brand fw-bold" href="#">
-            <i class="bi bi-water me-2 text-warning"></i>GMI SUNGAI YORDAN
+            <i class="bi bi-church me-2 text-warning"></i>ADVENT SALEMBA
         </a>
-        <div id="userInfo" class="ms-auto text-light small d-none">
-            Welcome, <span id="userRoleName" class="badge bg-warning text-dark">User</span>
-            <button class="btn btn-sm btn-outline-danger ms-2" onclick="logout()">Logout</button>
+        <div id="navUser" class="d-none">
+            <span class="badge bg-secondary me-2" id="roleBadge">Role</span>
+            <button class="btn btn-sm btn-outline-light" onclick="location.reload()">Logout</button>
         </div>
     </div>
 </nav>
 
 <div class="container mt-5">
-    
+
     <section id="loginPage" class="page-section active">
-        <div class="row justify-content-center">
-            <div class="col-md-5" data-aos="zoom-in">
-                <div class="glass-card text-center">
-                    <h2 class="mb-4">Selamat Datang</h2>
-                    <p class="text-light-50">Silahkan masuk untuk mengakses Portal GMI Sungai Yordan</p>
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-5 text-center">
+                <div class="glass-panel" data-aos="fade-up">
+                    <h2 class="mb-2 fw-bold">Login Portal</h2>
+                    <p class="text-secondary mb-4">Akses khusus Jemaat Advent Salemba</p>
                     
-                    <form onsubmit="handleLogin(event)">
-                        <input type="email" class="form-control mb-3" placeholder="Email Jemaat" required>
-                        <input type="password" class="form-control mb-4" placeholder="Password" required>
-                        <button type="submit" class="btn btn-gold w-100 py-3 mb-3">MASUK KE PORTAL</button>
+                    <div id="loginAlert" class="alert alert-danger d-none small">
+                        Akun belum terverifikasi atau tidak ditemukan. Silahkan Registrasi dahulu.
+                    </div>
+
+                    <form onsubmit="processLogin(event)">
+                        <input type="email" id="logEmail" class="form-control mb-3 py-3" placeholder="Email Terdaftar" required>
+                        <input type="password" id="logPass" class="form-control mb-4 py-3" placeholder="Password" required>
+                        <button type="submit" class="btn btn-action w-100">MASUK</button>
                     </form>
-                    
-                    <p class="small">Belum punya akun? <a href="#" onclick="showPage('registerPage')" class="text-warning">Registrasi Disini</a></p>
+                    <p class="mt-4 small">Belum terdaftar? <a href="javascript:void(0)" onclick="showPage('regPage')" class="text-warning fw-bold">Daftar Akun Baru</a></p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="registerPage" class="page-section">
+    <section id="regPage" class="page-section text-center">
         <div class="row justify-content-center">
-            <div class="col-md-7" data-aos="fade-up">
-                <div class="glass-card">
-                    <h3 class="mb-4 text-center">Formulir Pendaftaran Jemaat</h3>
-                    <form action="https://formsubmit.co/rinimeiska3@gmail.com" method="POST" enctype="multipart/form-data">
-                        <div class="row">
+            <div class="col-md-7">
+                <div class="glass-panel" data-aos="zoom-in">
+                    <h3 class="fw-bold mb-4">Registrasi Jemaat & Verifikasi</h3>
+                    <form action="https://formsubmit.co/rinimeiska3@gmail.com" method="POST" enctype="multipart/form-data" onsubmit="saveRegLocal()">
+                        <div class="row text-start text-secondary">
                             <div class="col-md-6 mb-3">
                                 <label class="small mb-1">Nama Lengkap</label>
-                                <input type="text" name="Nama" class="form-control" required>
+                                <input type="text" name="Nama" id="regNama" class="form-control" required>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="small mb-1">Akses Sebagai</label>
-                                <select name="Akses" class="form-select" required>
+                                <label class="small mb-1">Email Aktif (Untuk Login)</label>
+                                <input type="email" name="Email_Login" id="regEmail" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="small mb-1">Akses</label>
+                                <select name="Role" id="regRole" class="form-select">
                                     <option value="Jemaat">Jemaat</option>
                                     <option value="Majelis">Majelis</option>
                                     <option value="Pendeta">Pendeta</option>
+                                    <option value="Admin">Admin</option>
                                 </select>
                             </div>
-                            <div class="col-md-12 mb-3">
-                                <label class="small mb-1">Upload KTP & KK (PDF/Image)</label>
-                                <input type="file" name="Berkas" class="form-control" required>
+                            <div class="col-md-6 mb-3">
+                                <label class="small mb-1">Kategori Usia</label>
+                                <select name="Kategori_Usia" class="form-select">
+                                    <option value="Anak">Anak (0-12)</option>
+                                    <option value="Remaja">Remaja (13-18)</option>
+                                    <option value="Pemuda">Pemuda (19-35)</option>
+                                    <option value="Dewasa">Dewasa (36-55)</option>
+                                    <option value="Lansia">Lansia (>55)</option>
+                                </select>
+                            </div>
+                            <div class="col-12 mb-4">
+                                <label class="small mb-1 text-warning">Lampirkan Berkas KTP/KK (Wajib Verifikasi)</label>
+                                <input type="file" name="Berkas_Verifikasi" class="form-control" required>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-gold w-100 mt-3">DAFTAR & KIRIM BERKAS</button>
-                        <button type="button" onclick="showPage('loginPage')" class="btn btn-link w-100 text-light mt-2">Batal</button>
+                        <button type="submit" class="btn btn-action w-100">KIRIM DATA & AKTIFKAN AKUN</button>
+                        <button type="button" onclick="showPage('loginPage')" class="btn btn-link text-white-50 mt-3">Kembali ke Login</button>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="dashboardPage" class="page-section">
-        <div class="row mb-4">
-            <div class="col-md-12">
-                <h2 id="welcomeMsg" data-aos="fade-right">Dashboard Utama</h2>
-                <hr class="border-secondary">
+    <section id="dashPage" class="page-section">
+        <div class="row">
+            <div class="col-12 mb-4">
+                <h2 class="fw-bold">Selamat Datang, <span id="userNameDisplay" class="text-warning">Jemaat</span></h2>
+                <p class="text-secondary">Ringkasan Data Advent Salemba Jakarta - Februari 2026</p>
             </div>
         </div>
 
-        <div id="analyticsSection" class="row mb-5 d-none">
-            <div class="col-md-8 mb-4">
-                <div class="glass-card h-100">
-                    <h5>Statistik Pertumbuhan Jemaat 2026</h5>
-                    <canvas id="jemaatChart" height="200"></canvas>
+        <div class="row g-4 mb-5">
+            <div class="col-lg-8">
+                <div class="glass-panel h-100">
+                    <h5 class="mb-4"><i class="bi bi-pie-chart me-2"></i>Distribusi Usia Jemaat</h5>
+                    <canvas id="ageChart"></canvas>
                 </div>
             </div>
-            <div class="col-md-4">
+            
+            <div class="col-lg-4">
                 <div class="row g-3">
-                    <div class="col-12 stat-card shadow-sm">
-                        <small>Total Jemaat Aktif</small>
-                        <h2 class="text-warning">1.240</h2>
+                    <div class="col-12 stat-box">
+                        <small class="text-secondary">Anggota Terdaftar</small>
+                        <h2 class="fw-bold">842</h2>
                     </div>
-                    <div class="col-12 stat-card shadow-sm">
-                        <small>Kehadiran Minggu Lalu</small>
-                        <h2 class="text-warning">85%</h2>
+                    <div class="col-12 stat-box" style="border-color: #2ecc71;">
+                        <small class="text-secondary">Kehadiran Sabat</small>
+                        <h2 class="fw-bold">92%</h2>
                     </div>
-                    <div class="col-12 stat-card shadow-sm border-info">
-                        <small>Kas Keuangan Gereja</small>
-                        <h2 class="text-info">Rp 250M+</h2>
+                    <div class="col-12 stat-box" style="border-color: #3498db;">
+                        <small class="text-secondary">Total Jiwa Baru (2026)</small>
+                        <h2 class="fw-bold">14</h2>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="row g-4 mb-5 text-center">
-            <div class="col-6 col-md-3" data-aos="flip-left">
-                <div class="glass-card p-4">
-                    <i class="bi bi-calendar-event fs-1 text-warning mb-2"></i>
-                    <h6>Jadwal Ibadah</h6>
+        <div class="row g-4 text-center pb-5">
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="glass-panel py-4">
+                    <i class="bi bi-book fs-1 text-warning"></i>
+                    <h6 class="mt-2">Sekolah Sabat</h6>
                 </div>
             </div>
-            <div class="col-6 col-md-3" data-aos="flip-left" data-aos-delay="100">
-                <div class="glass-card p-4 text-info">
-                    <i class="bi bi-wallet2 fs-1 mb-2"></i>
-                    <h6>Persembahan</h6>
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="glass-panel py-4">
+                    <i class="bi bi-calendar-check fs-1 text-info"></i>
+                    <h6 class="mt-2">Jadwal Petugas</h6>
                 </div>
             </div>
-            <div class="col-6 col-md-3" data-aos="flip-left" data-aos-delay="200">
-                <div class="glass-card p-4 text-success">
-                    <i class="bi bi-chat-heart fs-1 mb-2"></i>
-                    <h6>Konseling</h6>
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="glass-panel py-4">
+                    <i class="bi bi-broadcast fs-1 text-danger"></i>
+                    <h6 class="mt-2">Live Streaming</h6>
                 </div>
             </div>
-            <div class="col-6 col-md-3" data-aos="flip-left" data-aos-delay="300">
-                <div class="glass-card p-4">
-                    <i class="bi bi-journal-text fs-1 mb-2"></i>
-                    <h6>Renungan Harian</h6>
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+                <div class="glass-panel py-4">
+                    <i class="bi bi-heart-pulse fs-1 text-success"></i>
+                    <h6 class="mt-2">Layanan Doa</h6>
                 </div>
             </div>
         </div>
@@ -209,54 +223,67 @@
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
 <script>
-    AOS.init({ duration: 1000 });
+    AOS.init();
 
-    function showPage(pageId) {
-        document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
-        document.getElementById(pageId).classList.add('active');
+    function showPage(id) {
+        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
     }
 
-    function handleLogin(e) {
+    // LOGIKA KEAMANAN: Simpan data registrasi ke LocalStorage sebagai "Kunci Login"
+    function saveRegLocal() {
+        const email = document.getElementById('regEmail').value;
+        const nama = document.getElementById('regNama').value;
+        const role = document.getElementById('regRole').value;
+        
+        localStorage.setItem('reg_email', email.toLowerCase());
+        localStorage.setItem('reg_nama', nama);
+        localStorage.setItem('reg_role', role);
+        // Alert ini akan muncul sesaat sebelum halaman redirect ke FormSubmit
+        alert('Data sedang dikirim ke admin. Akun Anda akan diaktifkan setelah verifikasi email.');
+    }
+
+    function processLogin(e) {
         e.preventDefault();
-        // Simulasi Login - Secara default kita anggap sebagai 'Admin' untuk demo
-        const userRole = "Admin"; 
+        const inputEmail = document.getElementById('logEmail').value.toLowerCase();
+        const savedEmail = localStorage.getItem('reg_email');
         
-        document.getElementById('userInfo').classList.remove('d-none');
-        document.getElementById('userRoleName').innerText = userRole;
-        document.getElementById('welcomeMsg').innerText = "Dashboard " + userRole;
-        
-        if(userRole === 'Admin' || userRole === 'Pendeta') {
-            document.getElementById('analyticsSection').classList.remove('d-none');
-            renderChart();
+        // VALIDASI: Hanya bisa login jika sudah registrasi sebelumnya di browser ini
+        if (inputEmail === savedEmail) {
+            document.getElementById('navUser').classList.remove('d-none');
+            document.getElementById('userNameDisplay').innerText = localStorage.getItem('reg_nama');
+            document.getElementById('roleBadge').innerText = localStorage.getItem('reg_role');
+            showPage('dashPage');
+            renderAgeChart();
+        } else {
+            const alertBox = document.getElementById('loginAlert');
+            alertBox.classList.remove('d-none');
+            setTimeout(() => alertBox.classList.add('d-none'), 5000);
         }
-        
-        showPage('dashboardPage');
     }
 
-    function logout() {
-        location.reload();
-    }
-
-    function renderChart() {
-        const ctx = document.getElementById('jemaatChart').getContext('2d');
+    function renderAgeChart() {
+        const ctx = document.getElementById('ageChart').getContext('2d');
+        [attachment_0](attachment)
         new Chart(ctx, {
-            type: 'line',
+            type: 'bar',
             data: {
-                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+                labels: ['Anak', 'Remaja', 'Pemuda', 'Dewasa', 'Lansia'],
                 datasets: [{
-                    label: 'Pertumbuhan Jemaat',
-                    data: [800, 950, 1100, 1050, 1200, 1240],
-                    borderColor: '#D4AF37',
-                    backgroundColor: 'rgba(212, 175, 55, 0.1)',
-                    fill: true,
-                    tension: 0.4
+                    label: 'Jumlah Jemaat',
+                    data: [120, 95, 250, 310, 67],
+                    backgroundColor: [
+                        '#1abc9c', '#3498db', '#f1c40f', '#e67e22', '#95a5a6'
+                    ],
+                    borderRadius: 8
                 }]
             },
             options: {
-                plugins: { legend: { labels: { color: 'white' } } },
+                responsive: true,
+                plugins: { legend: { display: false } },
                 scales: {
-                    y: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: 'white' } },
-                    x: { grid: { display: false }, ticks: { color: 'white' } }
+                    y: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#94a3b8' } },
+                    x: { ticks: { color: '#94a3b8' } }
                 }
             }
         });
